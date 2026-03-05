@@ -1,31 +1,379 @@
-header{
-background:#333;
-color;
-padding:20px;
-font-size:28px;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrightCo — Business Landing Page</title>
+  <meta name="description" content="A modern business landing page template you can host on GitHub Pages." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --text:#e8ecff;
+      --muted:#b7c0ff;
+      --line:rgba(255,255,255,.12);
+      --accent:#6aa9ff;
+      --accent2:#66ffd6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(900px 500px at 15% 10%, rgba(106,169,255,.25), transparent 60%),
+                  radial-gradient(800px 500px at 85% 20%, rgba(102,255,214,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700}
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px rgba(106,169,255,.25);
+    }
+    .links{display:flex; gap:18px; align-items:center}
+    .links a{opacity:.85}
+    .links a:hover{opacity:1}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#061022;
+      font-weight:700;
+    }
+    .btn.primary:hover{filter: brightness(1.02)}
+    .hero{
+      padding:60px 0 30px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      width: fit-content;
+      margin-bottom:16px;
+    }
+    h1{
+      font-size: clamp(30px, 4vw, 52px);
+      line-height:1.05;
+      margin:0 0 14px;
+      letter-spacing:-.02em;
+    }
+    .lead{color:var(--muted); font-size: 1.05rem; margin:0 0 18px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 10px}
+    .mini{
+      display:flex; gap:14px; flex-wrap:wrap;
+      color:rgba(232,236,255,.78);
+      font-size:.92rem;
+      margin-top:10px;
+    }
+    .mini span{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background: rgba(17,26,51,.65);
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .side{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .side h3{margin:2px 0 0; font-size:1.05rem}
+    .side p{margin:0; color:var(--muted); font-size:.95rem}
+    .form{
+      display:grid;
+      gap:10px;
+      margin-top:8px;
+    }
+    input, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{border-color: rgba(106,169,255,.7)}
+    textarea{min-height:92px; resize:vertical}
+    .notice{
+      display:none;
+      margin-top:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(102,255,214,.35);
+      background: rgba(102,255,214,.08);
+      color: rgba(232,236,255,.95);
+      font-size:.95rem;
+    }
+    .section{padding:36px 0}
+    .section h2{margin:0 0 14px; font-size:1.6rem}
+    .muted{color:var(--muted)}
+    .features{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .feature{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .feature b{display:block; margin-bottom:6px}
+    .feature p{margin:0; color:var(--muted); font-size:.95rem}
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .plan{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .price{font-size:1.9rem; font-weight:800}
+    .list{margin:0; padding-left:18px; color:var(--muted)}
+    .footer{
+      padding:26px 0 40px;
+      border-top:1px solid var(--line);
+      margin-top:30px;
+      color:rgba(232,236,255,.75);
+      font-size:.92rem;
+    }
+    .footer-inner{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+    .small-links{display:flex; gap:14px; opacity:.9}
+    .small-links a:hover{opacity:1; text-decoration:underline}
+    @media (max-width: 880px){
+      .grid{grid-template-columns: 1fr}
+      .features, .pricing{grid-template-columns: 1fr}
+      .links{gap:12px}
+    }
+  </style>
+</head>
 
-section{
-padding:40px;
-}
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>BrightCo</span>
+        </div>
+        <div class="links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+          <a class="btn primary" href="#contact">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-button{
-background:#007BFF;
-color;
-border;
-padding:12px 25px;
-font-size:16px;
-border-radius:5px;
-cursor;
-}
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="badge">⚡ Grow faster with a clean landing page</div>
+          <h1>We help small businesses turn visitors into customers.</h1>
+          <p class="lead">
+            BrightCo builds simple, high-converting websites and marketing pages.
+            Replace this text with your business idea in 1 minute.
+          </p>
 
-button
+          <div class="cta">
+            <a class="btn primary" href="#contact">Request a Free Quote</a>
+            <a class="btn" href="#features">See Features</a>
+          </div>
 
-footer{
-background:#222;
-color;
-padding:15px;
-position;
-bottom:0;
-width:100%;
-}
+          <div class="mini">
+            <span>✅ Mobile-friendly</span>
+            <span>🔒 Free SSL on GitHub Pages</span>
+            <span>🚀 Loads fast</span>
+          </div>
+        </div>
+
+        <!-- SIDE CARD -->
+        <div class="card side" id="contact">
+          <div>
+            <h3>Get a quick quote</h3>
+            <p>Fill this form. It will open your email with the message ready.</p>
+          </div>
+
+          <form class="form" id="quoteForm">
+            <input id="name" type="text" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Your email" required />
+            <input id="service" type="text" placeholder="Service you need (e.g., website, ads)" required />
+            <textarea id="message" placeholder="Tell us your goal (optional)"></textarea>
+            <button class="btn primary" type="submit">Send</button>
+            <div class="notice" id="notice">✅ Opening your email app…</div>
+          </form>
+
+          <div class="muted" style="font-size:.92rem">
+            Tip: Replace “BrightCo” with your business name.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2>What you get</h2>
+      <p class="muted">Simple sections that explain your offer clearly.</p>
+
+      <div class="features">
+        <div class="feature">
+          <b>Clear value proposition</b>
+          <p>Tell visitors what you do and why you’re better, in seconds.</p>
+        </div>
+        <div class="feature">
+          <b>Lead capture form</b>
+          <p>Collect leads using an email-based form (no backend needed).</p>
+        </div>
+        <div class="feature">
+          <b>Trust building</b>
+          <p>Add testimonials, logos, or results to increase conversions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2>Pricing</h2>
+      <p class="muted">Edit these plans to match your services.</p>
+
+      <div class="pricing">
+        <div class="plan">
+          <b>Starter</b>
+          <div class="price">$49</div>
+          <ul class="list">
+            <li>1-page landing</li>
+            <li>Basic edits</li>
+            <li>Email contact form</li>
+          </ul>
+          <a class="btn" href="#contact">Choose Starter</a>
+        </div>
+
+        <div class="plan" style="border-color: rgba(106,169,255,.55); background: rgba(106,169,255,.10);">
+          <b>Business (Popular)</b>
+          <div class="price">$149</div>
+          <ul class="list">
+            <li>Landing + sections</li>
+            <li>SEO basics</li>
+            <li>Performance optimizations</li>
+          </ul>
+          <a class="btn primary" href="#contact">Choose Business</a>
+        </div>
+
+        <div class="plan">
+          <b>Premium</b>
+          <div class="price">$399</div>
+          <ul class="list">
+            <li>Multi-page website</li>
+            <li>Brand styling</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn" href="#contact">Choose Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="year"></span> BrightCo. All rights reserved.</div>
+        <div class="small-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Email-based "contact form" (works on static hosting like GitHub Pages)
+    const form = document.getElementById("quoteForm");
+    const notice = document.getElementById("notice");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const msg = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent("New Quote Request from " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Service: " + service + "\n\n" +
+        "Message:\n" + (msg || "(none)")
+      );
+
+      // Change this to YOUR email:
+      const yourEmail = "yourbusiness@email.com";
+
+      notice.style.display = "block";
+      window.location.href = `mailto:${yourEmail}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
